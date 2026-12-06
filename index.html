@@ -105,6 +105,15 @@ h1 span { color:var(--yellow); }
 .search-wrap input::placeholder { color:var(--white-soft); }
 .search-icon { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:var(--yellow); }
 .result-count { color:var(--white-soft); font-size:.82rem; white-space:nowrap; }
+.sort { display:flex; gap:4px; padding:4px; border:1px solid var(--white-line); border-radius:999px; background:var(--white-faint); }
+.sort-btn {
+  border:0; background:transparent; color:var(--white); padding:8px 14px; border-radius:999px;
+  cursor:pointer; font-size:.79rem; font-weight:700; white-space:nowrap; transition:all .2s ease;
+}
+.sort-btn i { font-size:.72rem; margin-right:4px; opacity:.8; }
+.sort-btn:hover { color:var(--yellow); }
+.sort-btn.active { background:var(--yellow); color:var(--black); box-shadow:0 0 15px rgba(255,181,46,0.3); }
+.sort-btn.active i { opacity:1; }
 
 /* Horizontally Scrollable Filters */
 .filters { 
@@ -252,6 +261,8 @@ footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-
   .hero { padding:54px 0 35px; }
   .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
   .section { padding-bottom:45px; }
+  .sort { order:3; width:100%; }
+  .sort-btn { flex:1; padding:8px 6px; font-size:.74rem; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
@@ -294,6 +305,11 @@ footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input id="searchInput" type="search" placeholder="Search guides, topics, protocols…" autocomplete="off" aria-label="Search guides">
         </label>
+        <div class="sort" id="sortBar" role="group" aria-label="Sort guides">
+          <button class="sort-btn active" type="button" data-sort="likes"><i class="fas fa-thumbs-up"></i> Most liked</button>
+          <button class="sort-btn" type="button" data-sort="views"><i class="fas fa-eye"></i> Most viewed</button>
+          <button class="sort-btn" type="button" data-sort="latest"><i class="fas fa-calendar"></i> Latest</button>
+        </div>
         <span class="result-count" id="resultCount" aria-live="polite">Loading guides…</span>
       </div>
       
@@ -422,6 +438,39 @@ function apply3DTilt() {
 }
 
 // Render Books
+const SORTS = {
+  likes:  (a, b) => (b.reactionCount || 0) - (a.reactionCount || 0),
+  views:  (a, b) => (b.impressions || 0) - (a.impressions || 0),
+  latest: (a, b) => String(b.added || "").localeCompare(String(a.added || ""))
+};
+let activeSort = "likes";
+try {
+  const q = new URLSearchParams(location.search).get("sort");
+  const saved = localStorage.getItem("hwlSort");
+  if (SORTS[q]) activeSort = q; else if (SORTS[saved]) activeSort = saved;
+} catch (e) {}
+const sortBar = document.getElementById("sortBar");
+function paintSort() {
+  sortBar.querySelectorAll(".sort-btn").forEach(b => {
+    const on = b.dataset.sort === activeSort;
+    b.classList.toggle("active", on); b.setAttribute("aria-pressed", on);
+  });
+}
+paintSort();
+sortBar.addEventListener("click", e => {
+  const b = e.target.closest(".sort-btn"); if (!b || b.dataset.sort === activeSort) return;
+  activeSort = b.dataset.sort; paintSort();
+  try {
+    localStorage.setItem("hwlSort", activeSort);
+    const u = new URL(location.href);
+    if (activeSort === "likes") u.searchParams.delete("sort"); else u.searchParams.set("sort", activeSort);
+    history.replaceState(null, "", u);
+  } catch (e) {}
+  renderBooks();
+});
+const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function fmtMonth(d) { const m = /^(\d{4})-(\d{2})/.exec(d || ""); return m ? MON[+m[2] - 1] + m[1] : ""; }
+
 function renderBooks() {
   const term = searchInput.value.trim().toLowerCase();
   const filtered = allBooks.filter(book => {
@@ -429,6 +478,7 @@ function renderBooks() {
     const searchMatch = !term || `${book.title} ${book.categoryLabel} ${(book.tags || []).join(' ')}`.toLowerCase().includes(term);
     return categoryMatch && searchMatch;
   });
+  filtered.sort(SORTS[activeSort] || SORTS.likes);
 
   grid.replaceChildren();
   filtered.forEach((book, index) => {
@@ -478,7 +528,7 @@ function renderBooks() {
     if (book.reactions || book.reactionCount) {
       const engBadge = document.createElement("span");
       engBadge.className = "engagement-badge";
-      engBadge.innerHTML = `<i class="fas fa-thumbs-up"></i> ${book.reactionCount ? book.reactionCount.toLocaleString("en-US") : book.reactions}` + (book.impressions ? `<br><i class="fas fa-eye"></i> ${fmtK(book.impressions)}` : "");
+      engBadge.innerHTML = `<i class="fas fa-thumbs-up"></i> ${book.reactionCount ? book.reactionCount.toLocaleString("en-US") : book.reactions}` + (book.impressions ? `<br><i class="fas fa-eye"></i> ${fmtK(book.impressions)}` : "") + (book.added ? `<br><i class="fas fa-calendar"></i> ${fmtMonth(book.added)}` : "");
       engBadge.title = `${(book.engagement||0).toLocaleString("en-US")} engagements · ${(book.impressions||0).toLocaleString("en-US")} impressions (LinkedIn)`;
       coverBox.appendChild(engBadge);
     }
