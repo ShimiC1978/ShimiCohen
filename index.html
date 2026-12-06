@@ -467,6 +467,7 @@ paintSort();
 sortBar.addEventListener("click", e => {
   const b = e.target.closest(".sort-btn"); if (!b || b.dataset.sort === activeSort) return;
   activeSort = b.dataset.sort; paintSort();
+  if (window.gtag) gtag("event", "sort_change", { sort: activeSort });
   try {
     localStorage.setItem("hwlSort", activeSort);
     const u = new URL(location.href);
@@ -559,6 +560,18 @@ function renderBooks() {
 }
 
 searchInput.addEventListener("input", renderBooks);
+// GA: log a search once the visitor stops typing (1.2s), with how many guides matched; zero results = book ideas
+let searchTimer, lastLogged = "";
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const term = searchInput.value.trim().toLowerCase();
+    if (term.length < 2 || term === lastLogged || !window.gtag) return;
+    lastLogged = term;
+    const results = grid.querySelectorAll(".book-card").length;
+    gtag("event", "search", { search_term: term, results: results, no_results: results === 0 ? "yes" : "no" });
+  }, 1200);
+});
 
 // LinkedIn stats (stats.json is refreshed by hand; the site never calls LinkedIn)
 (function () {
