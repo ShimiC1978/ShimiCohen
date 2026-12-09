@@ -497,7 +497,7 @@ function renderBooks() {
     card.rel = "noopener noreferrer";
     card.setAttribute("aria-label", `Open ${book.title} on LinkedIn`);
     card.style.animation = `fadeSlideIn 0.4s ease ${index * 0.03}s backwards`;
-    card.addEventListener("click", () => { if (window.gtag) gtag("event", "select_content", { content_type: "book", item_id: book.title }); });
+    card.addEventListener("click", () => { if (window.gtag) logSearch(); gtag("event", "select_content", { content_type: "book", item_id: book.title, book_title: book.title }); });
 
     const coverBox = document.createElement("div");
     coverBox.className = "cover-box";
@@ -560,18 +560,18 @@ function renderBooks() {
 }
 
 searchInput.addEventListener("input", renderBooks);
-// GA: log a search once the visitor stops typing (1.2s), with how many guides matched; zero results = book ideas
+// GA: log a search once the visitor stops typing (2s) or presses Enter / leaves the box; zero results = book ideas
 let searchTimer, lastLogged = "";
-searchInput.addEventListener("input", () => {
+function logSearch() {
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    const term = searchInput.value.trim().toLowerCase();
-    if (term.length < 2 || term === lastLogged || !window.gtag) return;
-    lastLogged = term;
-    const results = grid.querySelectorAll(".book-card").length;
-    gtag("event", "search", { search_term: term, results: results, no_results: results === 0 ? "yes" : "no" });
-  }, 1200);
-});
+  const term = searchInput.value.trim().toLowerCase();
+  if (term.length < 2 || term === lastLogged || !window.gtag) return;
+  lastLogged = term;
+  const results = grid.querySelectorAll(".book-card").length;
+  gtag("event", "search", { search_term: term, results: results, no_results: results === 0 ? "yes" : "no" });
+}
+searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(logSearch, 2000); });
+searchInput.addEventListener("change", logSearch);
 
 // LinkedIn stats (stats.json is refreshed by hand; the site never calls LinkedIn)
 (function () {
