@@ -80,7 +80,8 @@ h1 span { color:var(--yellow); }
 .svc a:hover { border-color:var(--yellow); transform:translateY(-3px); }
 .svc a.hot { border-color:var(--yellow); background:linear-gradient(180deg, var(--yellow-soft), var(--white-faint)); }
 .svc .where { align-self:flex-start; font-size:.92rem; font-weight:800; padding:5px 12px; border-radius:20px; background:var(--yellow-soft); color:var(--yellow); }
-.svc .where.il { background:rgba(255,255,255,.12); color:var(--white); }
+.svc .where.il { display:inline-flex; align-items:center; gap:7px; background:#0038b8; color:#fff; }
+.il-flag { width:20px; height:14px; display:block; }
 .svc h3 { font:700 1.3rem "Space Grotesk",sans-serif; margin:0; letter-spacing:-.02em; }
 .svc p { margin:0; color:var(--white-soft); }
 .svc .price { margin-top:auto; padding-top:12px; border-top:1px solid var(--white-line); font-weight:700; }
@@ -164,13 +165,13 @@ footer a:hover { color:var(--yellow); }
           <span class="price">Quote</span>
         </a>
         <a href="#contact" data-need="Team Member">
-          <span class="where il">📍 Israel</span>
+          <span class="where il"><svg class="il-flag" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="2" fill="#fff"/><rect y="1.6" width="22" height="2.2" fill="#0038b8"/><rect y="12.2" width="22" height="2.2" fill="#0038b8"/><path d="M11 4.6l3.03 5.25H7.97z M11 11.4L7.97 6.15h6.06z" fill="none" stroke="#0038b8" stroke-width="0.9"/></svg> Israel</span>
           <h3>Team Member</h3>
           <p>Senior, inside your team.</p>
           <span class="price">Quote</span>
         </a>
         <a href="#contact" data-need="Turnkey">
-          <span class="where il">📍 Israel</span>
+          <span class="where il"><svg class="il-flag" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="2" fill="#fff"/><rect y="1.6" width="22" height="2.2" fill="#0038b8"/><rect y="12.2" width="22" height="2.2" fill="#0038b8"/><path d="M11 4.6l3.03 5.25H7.97z M11 11.4L7.97 6.15h6.06z" fill="none" stroke="#0038b8" stroke-width="0.9"/></svg> Israel</span>
           <h3>Turnkey</h3>
           <p>Idea → tested boards.</p>
           <span class="price">Quote</span>
