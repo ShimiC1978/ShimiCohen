@@ -85,6 +85,7 @@ h1 span { color:var(--yellow); }
 .svc p { margin:0; color:var(--white-soft); }
 .svc .price { margin-top:auto; padding-top:12px; border-top:1px solid var(--white-line); font-weight:700; }
 .svc .hot .price { color:var(--yellow); }
+.svc a .price { transition:color .2s; }
 
 /* Flow */
 .flow { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
@@ -235,10 +236,16 @@ footer a:hover { color:var(--yellow); }
 </footer>
 
 <script>
-document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => {
-  document.getElementById('need').value = a.dataset.need;
+const cards = document.querySelectorAll('[data-need]'), needSel = document.getElementById('need');
+function pick(name) {
+  cards.forEach(c => c.classList.toggle('hot', c.dataset.need === name));
+  needSel.value = name;
+}
+cards.forEach(a => a.addEventListener('click', () => {
+  pick(a.dataset.need);
   if (window.gtag) gtag('event', 'service_click', { service: a.dataset.need });
 }));
+needSel.addEventListener('change', () => pick(needSel.value));
 const FORM_URL = 'https://script.google.com/macros/s/AKfycbyu7VMvKvGHWJjFotloiDx5k4fOWL-MsXCeiSUv5u_srhFxXUQjGCV4VuK1VmtSIVxm3Q/exec';
 document.getElementById('contactForm').addEventListener('submit', async function (e) {
   e.preventDefault();
