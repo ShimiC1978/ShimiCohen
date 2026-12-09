@@ -108,6 +108,8 @@ form { background:var(--white-faint); border:1px solid var(--white-line); border
 input, select, textarea { width:100%; border:1px solid var(--white-line); border-radius:8px; background:rgba(0,0,0,.35); color:var(--white); padding:12px 14px; }
 textarea { min-height:90px; resize:vertical; }
 select option { background:var(--black); }
+.form-msg { margin:0; min-height:1.2em; color:var(--yellow); font-weight:600; }
+.form-msg a { text-decoration:underline; }
 
 footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-top:1px solid var(--white-line); }
 .footer-inner { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
@@ -219,6 +221,7 @@ footer a:hover { color:var(--yellow); }
         </select>
         <textarea name="message" required placeholder="What are you working on?"></textarea>
         <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send</button>
+        <p id="formMsg" class="form-msg" role="status"></p>
       </form>
     </div>
   </section>
@@ -236,13 +239,21 @@ document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click'
   document.getElementById('need').value = a.dataset.need;
   if (window.gtag) gtag('event', 'service_click', { service: a.dataset.need });
 }));
-document.getElementById('contactForm').addEventListener('submit', function (e) {
+const FORM_URL = 'https://script.google.com/macros/s/AKfycbyu7VMvKvGHWJjFotloiDx5k4fOWL-MsXCeiSUv5u_srhFxXUQjGCV4VuK1VmtSIVxm3Q/exec';
+document.getElementById('contactForm').addEventListener('submit', async function (e) {
   e.preventDefault();
-  const f = new FormData(this);
-  const subject = 'ContentCraft: ' + f.get('need') + ' (' + f.get('name') + ')';
-  const body = 'Name: ' + f.get('name') + '\nEmail: ' + f.get('email') + '\nNeed: ' + f.get('need') + '\n\n' + f.get('message');
-  if (window.gtag) gtag('event', 'contact_submit', { need: f.get('need') });
-  window.location.href = 'mailto:shimic1978@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  const form = this, btn = form.querySelector('button'), msg = document.getElementById('formMsg');
+  const f = new FormData(form);
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    await fetch(FORM_URL, { method:'POST', mode:'no-cors', body:new URLSearchParams(f) });
+    if (window.gtag) gtag('event', 'contact_submit', { need: f.get('need') });
+    form.reset();
+    msg.innerHTML = '✅ Sent. I\'ll reply within 1–2 days.';
+  } catch (err) {
+    msg.innerHTML = 'Something went wrong. Please email <a href="mailto:shimic1978@gmail.com">shimic1978@gmail.com</a>';
+  }
+  btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
 });
 </script>
 </body>
