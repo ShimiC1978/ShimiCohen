@@ -74,6 +74,9 @@ header {
   width: 42px; height: 42px; background: var(--linkedin-blue); color: var(--white);
   border-radius: 8px; font-size: 1.4rem; transition: all 0.3s ease;
 }
+.services-link { display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:0 16px; border-radius:8px; background:var(--yellow); color:var(--black); font-weight:700; font-size:.9rem; white-space:nowrap; transition:transform .2s, box-shadow .2s; }
+.services-link:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(255,181,46,.35); }
+@media (max-width:520px) { .services-link { padding:0 12px; font-size:.82rem; } }
 .linkedin-icon:hover {
   transform: translateY(-2px) scale(1.05);
   box-shadow: 0 5px 15px rgba(10, 102, 194, 0.5);
@@ -284,6 +287,7 @@ footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-
       <span><span class="brand-name">SHIMI COHEN</span><span class="brand-tag" style="display:block">Hardware · Embedded · Systems</span></span>
     </a>
     <div class="header-actions">
+      <a class="services-link" href="services.html" onclick="if(window.gtag)gtag('event','services_nav_click')">Need it built? <span aria-hidden="true">→</span></a>
       <a class="linkedin-icon" href="https://www.linkedin.com/in/shimic1978/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile">
         <i class="fab fa-linkedin"></i>
       </a>

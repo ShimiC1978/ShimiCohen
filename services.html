@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design review, architecture and turnkey hardware development by Shimi Cohen / ContentCraft.">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shimi Cohen | Hardware Design Services">
+<meta property="og:description" content="From idea to working board. Review, architecture, turnkey.">
+<meta property="og:url" content="https://shimic1978.github.io/ShimiCohen/services.html">
+<meta property="og:image" content="https://shimic1978.github.io/ShimiCohen/shimi%20linkedin%20pic.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0JD8LKPNXG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0JD8LKPNXG');
+</script>
+<title>Shimi Cohen | Hardware Design Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --black:#050505; --white:#ffffff; --yellow:#ffb52e;
+  --yellow-soft:rgba(255,181,46,.14); --white-soft:rgba(255,255,255,.72);
+  --white-line:rgba(255,255,255,.16); --white-faint:rgba(255,255,255,.055);
+  --linkedin-blue:#0A66C2; --max-width:1240px;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--black); color:var(--white);
+  font-family:Inter, Arial, sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(255,181,46,.04), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(255,181,46,.04), transparent 25%);
+  background-attachment:fixed;
+}
+a { color:inherit; text-decoration:none; }
+button, input, select, textarea { font:inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+.wrap { width:min(var(--max-width), calc(100% - 40px)); margin:auto; }
+
+header { position:sticky; top:0; z-index:20; background:rgba(5,5,5,.85); border-bottom:1px solid var(--white-line); backdrop-filter:blur(16px); }
+.header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.brand { display:flex; align-items:center; gap:13px; }
+.brand img { width:46px; height:46px; border-radius:50%; object-fit:cover; border:2px solid var(--yellow); }
+.brand-name { font:700 1.1rem "Space Grotesk",sans-serif; letter-spacing:-.3px; display:block; }
+.brand-tag { font-size:.78rem; color:var(--white-soft); display:block; }
+.header-actions { display:flex; align-items:center; gap:12px; }
+.nav-link { font-weight:600; font-size:.9rem; color:var(--white-soft); padding:8px 12px; border-radius:8px; }
+.nav-link:hover { color:var(--yellow); }
+.linkedin-icon { display:flex; align-items:center; justify-content:center; width:42px; height:42px; background:var(--linkedin-blue); color:var(--white); border-radius:8px; font-size:1.4rem; }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 26px; border-radius:8px; font-weight:700; cursor:pointer; border:0; background:var(--yellow); color:var(--black); transition:transform .2s, box-shadow .2s; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(255,181,46,.35); }
+
+.eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--yellow); text-transform:uppercase; letter-spacing:2px; font-size:.72rem; font-weight:800; }
+.eyebrow:before { content:""; width:24px; height:2px; background:var(--yellow); }
+
+/* Hero */
+.hero { padding:60px 0 48px; position:relative; overflow:hidden; }
+.hero:before { content:""; position:absolute; width:430px; height:430px; right:-170px; top:-210px; border:1px solid var(--yellow); border-radius:50%; opacity:.18; pointer-events:none; }
+h1 { font:700 clamp(2.2rem,5.2vw,4.4rem)/1.02 "Space Grotesk",sans-serif; letter-spacing:-.06em; margin:14px 0 14px; }
+h1 span { color:var(--yellow); }
+.hero-sub { color:var(--white-soft); font-size:1.1rem; margin:0 0 28px; }
+.hero-sub b { color:var(--white); }
+
+/* Sections */
+.section { padding:44px 0; border-top:1px solid var(--white-line); }
+.section h2 { font:700 clamp(1.6rem,3vw,2.1rem) "Space Grotesk",sans-serif; letter-spacing:-.04em; margin:10px 0 24px; }
+
+/* Services */
+.svc { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.svc a { display:flex; flex-direction:column; gap:10px; padding:22px; border:1px solid var(--white-line); border-radius:12px; background:var(--white-faint); transition:border-color .2s, transform .2s; }
+.svc a:hover { border-color:var(--yellow); transform:translateY(-3px); }
+.svc a.hot { border-color:var(--yellow); background:linear-gradient(180deg, var(--yellow-soft), var(--white-faint)); }
+.svc .where { font-size:.75rem; font-weight:700; color:var(--white-soft); }
+.svc h3 { font:700 1.3rem "Space Grotesk",sans-serif; margin:0; letter-spacing:-.02em; }
+.svc p { margin:0; color:var(--white-soft); }
+.svc .price { margin-top:auto; padding-top:12px; border-top:1px solid var(--white-line); font-weight:700; }
+.svc .hot .price { color:var(--yellow); }
+
+/* Flow */
+.flow { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.flow .st { flex:1 1 0; min-width:150px; text-align:center; padding:18px 10px; border:1px solid var(--white-line); border-radius:12px; background:var(--white-faint); font:700 1.05rem "Space Grotesk",sans-serif; }
+.flow .st i { display:block; color:var(--yellow); font-size:1.3rem; margin-bottom:8px; }
+.flow .ar { color:var(--yellow); font-size:1.2rem; }
+
+/* Work */
+.work { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; align-items:start; }
+.job { border:1px solid var(--white-line); border-radius:12px; background:var(--white-faint); overflow:hidden; }
+.job img { display:block; width:100%; aspect-ratio:16/10; object-fit:contain; background:#ececec; }
+.job .txt { padding:18px 22px; }
+.job .who { font-size:.75rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--yellow); font-weight:800; }
+.job h3 { font:700 1.25rem "Space Grotesk",sans-serif; margin:6px 0 6px; }
+.job p { margin:0; color:var(--white-soft); }
+.job.plain { display:flex; flex-direction:column; justify-content:center; }
+.side { display:grid; gap:14px; }
+
+/* Contact */
+.contact { display:grid; grid-template-columns:1fr 1.4fr; gap:28px; align-items:center; }
+.contact p { color:var(--white-soft); margin:0 0 20px; font-size:1.05rem; }
+form { background:var(--white-faint); border:1px solid var(--white-line); border-radius:12px; padding:22px; display:grid; gap:12px; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+input, select, textarea { width:100%; border:1px solid var(--white-line); border-radius:8px; background:rgba(0,0,0,.35); color:var(--white); padding:12px 14px; }
+textarea { min-height:90px; resize:vertical; }
+select option { background:var(--black); }
+
+footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-top:1px solid var(--white-line); }
+.footer-inner { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+footer a:hover { color:var(--yellow); }
+
+@media (max-width:1000px) { .svc { grid-template-columns:repeat(2,1fr); } .work, .contact { grid-template-columns:1fr; } .flow .ar { display:none; } }
+@media (max-width:620px) { .svc, .row { grid-template-columns:1fr; } .hide-sm { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Shimi Cohen home">
+      <img src="shimi linkedin pic.png" alt="Shimi Cohen" onerror="this.style.display='none'">
+      <span><span class="brand-name">SHIMI COHEN</span><span class="brand-tag">Hardware · Embedded · Systems</span></span>
+    </a>
+    <div class="header-actions">
+      <a class="nav-link" href="./"><i class="fas fa-book"></i> Library</a>
+      <a class="nav-link hide-sm" href="#contact">Contact</a>
+      <a class="linkedin-icon" href="https://www.linkedin.com/in/shimic1978/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">ContentCraft</span>
+      <h1>From idea to <span>working board.</span></h1>
+      <p class="hero-sub">Review · Architecture · Turnkey. <b>15 years. 77 guides.</b></p>
+      <a class="btn" href="#contact" data-cta="hero_talk"><i class="fas fa-comments"></i> Let's talk</a>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h2>Pick where you need me</h2>
+      <div class="svc">
+        <a class="hot" href="#contact" data-need="Design Review">
+          <span class="where">🌍 Worldwide</span>
+          <h3>Design Review</h3>
+          <p>Catch it before fab.</p>
+          <span class="price">from $1,200 / ₪3,500</span>
+        </a>
+        <a href="#contact" data-need="Architecture">
+          <span class="where">🌍 Worldwide</span>
+          <h3>Architecture</h3>
+          <p>The design your team builds.</p>
+          <span class="price">Quote</span>
+        </a>
+        <a href="#contact" data-need="Team Member">
+          <span class="where">📍 Israel</span>
+          <h3>Team Member</h3>
+          <p>Senior, inside your team.</p>
+          <span class="price">Quote</span>
+        </a>
+        <a href="#contact" data-need="Turnkey">
+          <span class="where">📍 Israel</span>
+          <h3>Turnkey</h3>
+          <p>Idea → tested boards.</p>
+          <span class="price">Quote</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">How we work</span>
+      <h2>Four steps</h2>
+      <div class="flow">
+        <div class="st"><i class="fas fa-phone"></i>Call</div><span class="ar">→</span>
+        <div class="st"><i class="fas fa-file-signature"></i>Proposal</div><span class="ar">→</span>
+        <div class="st"><i class="fas fa-microchip"></i>Build</div><span class="ar">→</span>
+        <div class="st"><i class="fas fa-box-open"></i>Deliver</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Work</span>
+      <h2>Recent projects</h2>
+      <div class="work">
+        <article class="job">
+          <img src="SmartBox 2.0 3D.jpg" alt="SmartBox 2.0 PCBA" loading="lazy">
+          <div class="txt">
+            <span class="who">Equashield</span>
+            <h3>SmartBox 2.0</h3>
+            <p>17-motor power hub. Turnkey.</p>
+          </div>
+        </article>
+        <div class="side">
+          <article class="job plain">
+            <div class="txt">
+              <span class="who">Equashield</span>
+              <h3>Smart Tester</h3>
+              <p>USB-C diagnostic dongle. Architecture.</p>
+            </div>
+          </article>
+          <article class="job plain">
+            <div class="txt">
+              <span class="who">Confidential client</span>
+              <h3>Precision Sensing Module</h3>
+              <p>High-resolution analog in a tiny space. Design + layout.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Let's talk</h2>
+        <p>Tell me about your board. Reply in 1–2 days.</p>
+      </div>
+      <form id="contactForm">
+        <div class="row">
+          <input name="name" required placeholder="Name" autocomplete="name">
+          <input name="email" type="email" required placeholder="Email" autocomplete="email">
+        </div>
+        <select name="need" id="need">
+          <option>Design Review</option><option>Architecture</option><option>Team Member</option><option>Turnkey</option><option>Not sure yet</option>
+        </select>
+        <textarea name="message" required placeholder="What are you building?"></textarea>
+        <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Shimi Cohen · ContentCraft</span>
+    <span><a href="./">Library</a> · <a href="mailto:shimic1978@gmail.com">shimic1978@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-need]').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('need').value = a.dataset.need;
+  if (window.gtag) gtag('event', 'service_click', { service: a.dataset.need });
+}));
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const f = new FormData(this);
+  const subject = 'ContentCraft: ' + f.get('need') + ' (' + f.get('name') + ')';
+  const body = 'Name: ' + f.get('name') + '\nEmail: ' + f.get('email') + '\nNeed: ' + f.get('need') + '\n\n' + f.get('message');
+  if (window.gtag) gtag('event', 'contact_submit', { need: f.get('need') });
+  window.location.href = 'mailto:shimic1978@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
