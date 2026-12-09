@@ -58,6 +58,9 @@ header { position:sticky; top:0; z-index:20; background:rgba(5,5,5,.85); border-
 
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 26px; border-radius:8px; font-weight:700; cursor:pointer; border:0; background:var(--yellow); color:var(--black); transition:transform .2s, box-shadow .2s; }
 .btn:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(255,181,46,.35); }
+.btn-ghost { background:transparent; color:var(--white); border:1px solid var(--white-line); }
+.btn-ghost:hover { border-color:var(--yellow); color:var(--yellow); box-shadow:none; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
 
 .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--yellow); text-transform:uppercase; letter-spacing:2px; font-size:.72rem; font-weight:800; }
 .eyebrow:before { content:""; width:24px; height:2px; background:var(--yellow); }
@@ -143,7 +146,10 @@ footer a:hover { color:var(--yellow); }
       <span class="eyebrow">ContentCraft</span>
       <h1>From idea to <span>working board.</span></h1>
       <p class="hero-sub">Review · Architecture · Turnkey.</p>
-      <a class="btn" href="#contact" data-cta="hero_talk"><i class="fas fa-comments"></i> Let's talk</a>
+      <div class="hero-actions">
+        <a class="btn" href="#contact" data-cta="hero_talk"><i class="fas fa-comments"></i> Let's talk</a>
+        <a class="btn btn-ghost" href="https://calendar.app.google/QvEMh1ttsGdSDp9u9" target="_blank" rel="noopener noreferrer" data-cta="hero_book"><i class="fas fa-calendar-check"></i> Book a 30min call</a>
+      </div>
     </div>
   </section>
 
@@ -212,6 +218,7 @@ footer a:hover { color:var(--yellow); }
         <span class="eyebrow">Contact</span>
         <h2>Let's talk</h2>
         <p>Tell me about your project. Reply in 1–2 days.</p>
+        <a class="btn btn-ghost" href="https://calendar.app.google/QvEMh1ttsGdSDp9u9" target="_blank" rel="noopener noreferrer" data-cta="contact_book"><i class="fas fa-calendar-check"></i> Or book a 30min call</a>
       </div>
       <form id="contactForm">
         <div class="row">
@@ -247,6 +254,9 @@ cards.forEach(a => a.addEventListener('click', () => {
   if (window.gtag) gtag('event', 'service_click', { service: a.dataset.need });
 }));
 needSel.addEventListener('change', () => pick(needSel.value));
+document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', () => {
+  if (window.gtag) gtag('event', 'cta_click', { cta: a.dataset.cta });
+}));
 const FORM_URL = 'https://script.google.com/macros/s/AKfycbyu7VMvKvGHWJjFotloiDx5k4fOWL-MsXCeiSUv5u_srhFxXUQjGCV4VuK1VmtSIVxm3Q/exec';
 document.getElementById('contactForm').addEventListener('submit', async function (e) {
   e.preventDefault();
