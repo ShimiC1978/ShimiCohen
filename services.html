@@ -9,7 +9,8 @@
 <meta property="og:title" content="Shimi Cohen | Hardware Design Services">
 <meta property="og:description" content="From idea to working board. Review, architecture, turnkey.">
 <meta property="og:url" content="https://shimic1978.github.io/ShimiCohen/services.html">
-<meta property="og:image" content="https://shimic1978.github.io/ShimiCohen/shimi%20linkedin%20pic.png">
+<meta property="og:image" content="https://shimic1978.github.io/ShimiCohen/SmartBox%202.0%203D.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JD8LKPNXG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -78,7 +79,8 @@ h1 span { color:var(--yellow); }
 .svc a { display:flex; flex-direction:column; gap:10px; padding:22px; border:1px solid var(--white-line); border-radius:12px; background:var(--white-faint); transition:border-color .2s, transform .2s; }
 .svc a:hover { border-color:var(--yellow); transform:translateY(-3px); }
 .svc a.hot { border-color:var(--yellow); background:linear-gradient(180deg, var(--yellow-soft), var(--white-faint)); }
-.svc .where { font-size:.75rem; font-weight:700; color:var(--white-soft); }
+.svc .where { align-self:flex-start; font-size:.92rem; font-weight:800; padding:5px 12px; border-radius:20px; background:var(--yellow-soft); color:var(--yellow); }
+.svc .where.il { background:rgba(255,255,255,.12); color:var(--white); }
 .svc h3 { font:700 1.3rem "Space Grotesk",sans-serif; margin:0; letter-spacing:-.02em; }
 .svc p { margin:0; color:var(--white-soft); }
 .svc .price { margin-top:auto; padding-top:12px; border-top:1px solid var(--white-line); font-weight:700; }
@@ -91,15 +93,12 @@ h1 span { color:var(--yellow); }
 .flow .ar { color:var(--yellow); font-size:1.2rem; }
 
 /* Work */
-.work { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; align-items:start; }
-.job { border:1px solid var(--white-line); border-radius:12px; background:var(--white-faint); overflow:hidden; }
-.job img { display:block; width:100%; aspect-ratio:16/10; object-fit:contain; background:#ececec; }
-.job .txt { padding:18px 22px; }
+.banner { display:block; width:100%; max-height:420px; object-fit:contain; background:#ececec; border-radius:12px; border:1px solid var(--white-line); margin-bottom:14px; }
+.work { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.job { border:1px solid var(--white-line); border-radius:12px; background:var(--white-faint); padding:20px 22px; }
 .job .who { font-size:.75rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--yellow); font-weight:800; }
-.job h3 { font:700 1.25rem "Space Grotesk",sans-serif; margin:6px 0 6px; }
+.job h3 { font:700 1.2rem "Space Grotesk",sans-serif; margin:6px 0 6px; }
 .job p { margin:0; color:var(--white-soft); }
-.job.plain { display:flex; flex-direction:column; justify-content:center; }
-.side { display:grid; gap:14px; }
 
 /* Contact */
 .contact { display:grid; grid-template-columns:1fr 1.4fr; gap:28px; align-items:center; }
@@ -115,6 +114,7 @@ footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-
 footer a:hover { color:var(--yellow); }
 
 @media (max-width:1000px) { .svc { grid-template-columns:repeat(2,1fr); } .work, .contact { grid-template-columns:1fr; } .flow .ar { display:none; } }
+@media (max-width:620px) { .flow .st { min-width:calc(50% - 5px); } h1 { font-size:1.75rem; } .brand-tag { display:none; } }
 @media (max-width:620px) { .svc, .row { grid-template-columns:1fr; } .hide-sm { display:none; } }
 </style>
 </head>
@@ -138,7 +138,7 @@ footer a:hover { color:var(--yellow); }
     <div class="wrap">
       <span class="eyebrow">ContentCraft</span>
       <h1>From idea to <span>working board.</span></h1>
-      <p class="hero-sub">Review · Architecture · Turnkey. <b>15 years. 77 guides.</b></p>
+      <p class="hero-sub">Review · Architecture · Turnkey.</p>
       <a class="btn" href="#contact" data-cta="hero_talk"><i class="fas fa-comments"></i> Let's talk</a>
     </div>
   </section>
@@ -161,13 +161,13 @@ footer a:hover { color:var(--yellow); }
           <span class="price">Quote</span>
         </a>
         <a href="#contact" data-need="Team Member">
-          <span class="where">📍 Israel</span>
+          <span class="where il">📍 Israel</span>
           <h3>Team Member</h3>
           <p>Senior, inside your team.</p>
           <span class="price">Quote</span>
         </a>
         <a href="#contact" data-need="Turnkey">
-          <span class="where">📍 Israel</span>
+          <span class="where il">📍 Israel</span>
           <h3>Turnkey</h3>
           <p>Idea → tested boards.</p>
           <span class="price">Quote</span>
@@ -181,7 +181,7 @@ footer a:hover { color:var(--yellow); }
       <span class="eyebrow">How we work</span>
       <h2>Four steps</h2>
       <div class="flow">
-        <div class="st"><i class="fas fa-phone"></i>Call</div><span class="ar">→</span>
+        <div class="st"><i class="fas fa-envelope"></i>Contact</div><span class="ar">→</span>
         <div class="st"><i class="fas fa-file-signature"></i>Proposal</div><span class="ar">→</span>
         <div class="st"><i class="fas fa-microchip"></i>Build</div><span class="ar">→</span>
         <div class="st"><i class="fas fa-box-open"></i>Deliver</div>
@@ -193,31 +193,11 @@ footer a:hover { color:var(--yellow); }
     <div class="wrap">
       <span class="eyebrow">Work</span>
       <h2>Recent projects</h2>
+      <img class="banner" src="SmartBox 2.0 3D.jpg" alt="Example PCBA, 3D model" loading="lazy">
       <div class="work">
-        <article class="job">
-          <img src="SmartBox 2.0 3D.jpg" alt="SmartBox 2.0 PCBA" loading="lazy">
-          <div class="txt">
-            <span class="who">Equashield</span>
-            <h3>SmartBox 2.0</h3>
-            <p>17-motor power hub. Turnkey.</p>
-          </div>
-        </article>
-        <div class="side">
-          <article class="job plain">
-            <div class="txt">
-              <span class="who">Equashield</span>
-              <h3>Smart Tester</h3>
-              <p>USB-C diagnostic dongle. Architecture.</p>
-            </div>
-          </article>
-          <article class="job plain">
-            <div class="txt">
-              <span class="who">Confidential client</span>
-              <h3>Precision Sensing Module</h3>
-              <p>High-resolution analog in a tiny space. Design + layout.</p>
-            </div>
-          </article>
-        </div>
+        <article class="job"><span class="who">Equashield</span><h3>SmartBox 2.0</h3><p>18-motor power hub. Turnkey.</p></article>
+        <article class="job"><span class="who">Equashield</span><h3>Smart Tester</h3><p>USB-C diagnostic dongle. Architecture.</p></article>
+        <article class="job"><span class="who">Confidential client</span><h3>Precision Sensing Module</h3><p>High-resolution analog in a tiny space. Design + layout.</p></article>
       </div>
     </div>
   </section>
@@ -227,7 +207,7 @@ footer a:hover { color:var(--yellow); }
       <div>
         <span class="eyebrow">Contact</span>
         <h2>Let's talk</h2>
-        <p>Tell me about your board. Reply in 1–2 days.</p>
+        <p>Tell me about your project. Reply in 1–2 days.</p>
       </div>
       <form id="contactForm">
         <div class="row">
@@ -237,7 +217,7 @@ footer a:hover { color:var(--yellow); }
         <select name="need" id="need">
           <option>Design Review</option><option>Architecture</option><option>Team Member</option><option>Turnkey</option><option>Not sure yet</option>
         </select>
-        <textarea name="message" required placeholder="What are you building?"></textarea>
+        <textarea name="message" required placeholder="What are you working on?"></textarea>
         <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send</button>
       </form>
     </div>
