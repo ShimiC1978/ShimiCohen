@@ -324,7 +324,8 @@ footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-
         <span class="result-count" id="resultCount" aria-live="polite">Loading guides…</span>
       </div>
       
-      <div class="filters" id="filters" aria-label="Filter by category"></div>
+      <div class="filters" id="filters" aria-label="Filter by format"></div>
+      <div class="filters" id="topics" aria-label="Filter by topic"></div>
       
       <div class="book-grid" id="bookGrid"></div>
       <noscript><p style="color:var(--white-soft)">Please enable JavaScript to browse the library.</p></noscript>
@@ -370,15 +371,26 @@ footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-
 let allBooks = [];
 const NEW_DAYS = 45;
 
+// Format = what it is (groups in books.json). Topic = what it's about (book.topic).
 const categoryLabels = {
-  all: "All Guides",
-  digital: "Digital",
+  all: "All",
+  books: "Books",
+  series20: "20 Series",
+  onepagers: "One-pagers",
+  riddles: "Riddles",
+  tutorials: "Tutorials"
+};
+const topicLabels = {
+  all: "All topics",
+  hardware: "Hardware",
   analog: "Analog",
-  pcb: "PCB Design",
+  power: "Power",
+  interfaces: "Interfaces",
+  layout: "Layout",
   components: "Components",
-  systems: "Systems",
-  series20: "20-Series",
-  tutorials: "Tools & Sim"
+  firmware: "Firmware",
+  process: "Process",
+  workbench: "Workbench"
 };
 
 
@@ -388,6 +400,8 @@ const searchInput = document.getElementById("searchInput");
 const resultCount = document.getElementById("resultCount");
 const emptyState = document.getElementById("emptyState");
 let activeCategory = "all";
+let activeTopic = "all";
+const topicBar = document.getElementById("topics");
 
 // Helper: Convert "3.3k" to 3300 for numerical comparison
 function fmtK(n){ return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'K':String(n); }
@@ -408,25 +422,33 @@ profilePic.addEventListener("click", (e) => { e.preventDefault(); profileModal.c
 closeProfileModal.addEventListener("click", () => { profileModal.classList.remove("active"); });
 profileModal.addEventListener("click", (e) => { if (e.target === profileModal) profileModal.classList.remove("active"); });
 
-// Render Filters
-Object.entries(categoryLabels).forEach(([category, label]) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "filter" + (category === "all" ? " active" : "");
-  button.textContent = label;
-  button.dataset.category = category;
-  button.setAttribute("aria-pressed", category === "all" ? "true" : "false");
-  button.addEventListener("click", () => {
-    activeCategory = category;
-    document.querySelectorAll(".filter").forEach(item => {
-      const isActive = item.dataset.category === category;
-      item.classList.toggle("active", isActive);
-      item.setAttribute("aria-pressed", String(isActive));
+// Render Filters: row 1 = format, row 2 = topic. Empty ones are hidden.
+function buildFilterRow(bar, labels, key, onPick) {
+  bar.replaceChildren();
+  Object.entries(labels).forEach(([value, label]) => {
+    if (value !== "all" && !allBooks.some(b => b[key] === value)) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "filter" + (value === "all" ? " active" : "");
+    button.textContent = label;
+    button.dataset.value = value;
+    button.setAttribute("aria-pressed", value === "all" ? "true" : "false");
+    button.addEventListener("click", () => {
+      onPick(value);
+      bar.querySelectorAll(".filter").forEach(item => {
+        const isActive = item.dataset.value === value;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+      renderBooks();
     });
-    renderBooks();
+    bar.appendChild(button);
   });
-  filters.appendChild(button);
-});
+}
+function buildFilters() {
+  buildFilterRow(filters, categoryLabels, "category", v => { activeCategory = v; });
+  buildFilterRow(topicBar, topicLabels, "topic", v => { activeTopic = v; });
+}
 
 // 3D Tilt Animation
 function apply3DTilt() {
@@ -487,8 +509,9 @@ function renderBooks() {
   const term = searchInput.value.trim().toLowerCase();
   const filtered = allBooks.filter(book => {
     const categoryMatch = activeCategory === "all" || book.category === activeCategory;
-    const searchMatch = !term || `${book.title} ${book.categoryLabel} ${(book.tags || []).join(' ')}`.toLowerCase().includes(term);
-    return categoryMatch && searchMatch;
+    const topicMatch = activeTopic === "all" || book.topic === activeTopic;
+    const searchMatch = !term || `${book.title} ${book.categoryLabel} ${topicLabels[book.topic] || ""} ${(book.tags || []).join(' ')}`.toLowerCase().includes(term);
+    return categoryMatch && topicMatch && searchMatch;
   });
   filtered.sort(SORTS[activeSort] || SORTS.likes);
 
@@ -609,6 +632,7 @@ fetch("books.json", { cache: "no-cache" })
     // most likes first (the number shown on the badge); re-sorts itself whenever books.json is refreshed
     allBooks.sort((a, b) => (b.reactionCount || 0) - (a.reactionCount || 0));
     allBooks.forEach((b, i) => { if (i < 5 && b.reactionCount) b.rank = i + 1; });
+    buildFilters();
     renderBooks();
   })
   .catch(() => {

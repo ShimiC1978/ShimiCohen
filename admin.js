@@ -7,9 +7,13 @@
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
   const KEY = 'hwl_admin_token';
   const LABELS = (typeof categoryLabels !== 'undefined') ? categoryLabels : {
-    digital: 'Digital', analog: 'Analog', pcb: 'PCB Design', components: 'Components',
-    systems: 'Systems', series20: '20-Series', tutorials: 'Tools & Sim'
+    books: 'Books', series20: '20 Series', onepagers: 'One-pagers', riddles: 'Riddles', tutorials: 'Tutorials'
   };
+  const TOPICS = (typeof topicLabels !== 'undefined') ? topicLabels : {
+    hardware: 'Hardware', analog: 'Analog', power: 'Power', interfaces: 'Interfaces', layout: 'Layout',
+    components: 'Components', firmware: 'Firmware', process: 'Process', workbench: 'Workbench'
+  };
+  const TOPIC_KEYS = Object.keys(TOPICS).filter(k => k !== 'all');
   const CATS = Object.keys(LABELS).filter(k => k !== 'all');
 
   const store = {
@@ -190,8 +194,10 @@
     const e = editing;
     const b = e ? e.book : {};
     shell(`
-      <label for="aCat">Category</label>
-      <select id="aCat">${CATS.map(c => `<option value="${c}" ${(e ? e.cat : 'digital') === c ? 'selected' : ''}>${esc(LABELS[c])}</option>`).join('')}</select>
+      <label for="aCat">Format</label>
+      <select id="aCat">${CATS.map(c => `<option value="${c}" ${(e ? e.cat : 'books') === c ? 'selected' : ''}>${esc(LABELS[c])}</option>`).join('')}</select>
+      <label for="aTopic">Topic</label>
+      <select id="aTopic">${TOPIC_KEYS.map(t => `<option value="${t}" ${(b.topic || 'hardware') === t ? 'selected' : ''}>${esc(TOPICS[t])}</option>`).join('')}</select>
       <label for="aTitle">Title</label><input type="text" id="aTitle" value="${esc(b.title)}">
       <label for="aLink">LinkedIn post URL</label><input type="text" id="aLink" value="${esc(b.link)}" placeholder="https://www.linkedin.com/posts/...">
       <label for="aReact">Reactions (optional, e.g. 1.2k)</label><input type="text" id="aReact" value="${esc(b.reactions)}">
@@ -199,7 +205,7 @@
       <label for="aFile">Cover image ${e ? '(optional, replaces current)' : ''}</label><input type="file" id="aFile" accept="image/*" style="color:#fff">
       <img id="aPrev" class="prev" alt="" style="display:none">
       <label for="aName">Cover file name</label><input type="text" id="aName" value="${esc(b.cover)}" ${e ? 'readonly' : ''}>
-      ${e ? '' : '<label class="chk"><input type="checkbox" id="aFirst"> Show first in its category</label>'}
+      ${e ? '' : '<label class="chk"><input type="checkbox" id="aFirst"> Show first in its format</label>'}
       <label class="chk" id="aForceW" style="display:none"><input type="checkbox" id="aForce"> <span id="aForceT"></span></label>
       <button class="btn" id="aGo">${e ? 'Save changes' : 'Add book'}</button>
       ${e ? '<button class="btn ghost" id="aCancel" style="margin-left:8px">Cancel</button>' : ''}`);
@@ -218,7 +224,7 @@
     $('aTitle').oninput = () => { if (!e && !$('aFile').files[0]) return; };
     if ($('aCancel')) $('aCancel').onclick = () => { editing = null; view = 'manage'; render(); };
     $('aGo').onclick = async () => {
-      const cat = $('aCat').value, title = $('aTitle').value.trim(), link = $('aLink').value.trim();
+      const cat = $('aCat').value, topic = $('aTopic').value, title = $('aTitle').value.trim(), link = $('aLink').value.trim();
       const reactions = $('aReact').value.trim();
       const tags = $('aTags').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
       let cover = e ? b.cover : cleanName($('aName').value);
@@ -246,7 +252,7 @@
         await updateBooks(data => {
           // Edit keeps the fields the form doesn't show (LinkedIn numbers, added date)
           const prev = e ? ((data[e.cat] || []).find(x => x.title === e.book.title && x.cover === e.book.cover) || {}) : {};
-          const entry = { ...prev, title, link, cover };
+          const entry = { ...prev, title, link, cover, topic };
           if (reactions) entry.reactions = reactions; else delete entry.reactions;
           if (tags.length) entry.tags = tags; else delete entry.tags;
           entry.date = (e && b.date) || today();
