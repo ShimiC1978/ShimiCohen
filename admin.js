@@ -7,7 +7,7 @@
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
   const KEY = 'hwl_admin_token';
   const LABELS = (typeof categoryLabels !== 'undefined') ? categoryLabels : {
-    books: 'Books', series20: '20 Series', onepagers: 'One-pagers', riddles: 'Riddles', tutorials: 'Tutorials'
+    books: 'Books', series20: '20 Series', onepagers: 'One-pagers', tutorials: 'Tutorials'
   };
   const TOPICS = (typeof topicLabels !== 'undefined') ? topicLabels : {
     hardware: 'Hardware', analog: 'Analog', power: 'Power', interfaces: 'Interfaces', layout: 'Layout',
