@@ -86,7 +86,8 @@
   "onepagers": [
     {"title":"Analog Filters Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7536278607585939456/","cover":"Analog Filters Sheet.jpg","impressions":134790,"engagement":2690,"reactionCount":1393,"comments":71,"reactions":"2690","added":"2026-12-09","topic":"analog"},
     {"title":"OPAMP Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7538453047233077248/","cover":"OPAMP Sheet.jpg","impressions":89516,"engagement":2194,"reactionCount":1044,"comments":89,"reactions":"2194","added":"2026-12-15","topic":"analog"},
-    {"title":"BJT Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7539177616340299776/","cover":"BJT Sheet.jpg","impressions":40685,"engagement":955,"reactionCount":458,"comments":46,"reactions":"955","added":"2026-12-17","topic":"analog"},
-    {"title":"SMD Packages Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7540619593959170048/","cover":"SMD Sheet.jpg","impressions":12621,"engagement":296,"reactionCount":150,"comments":18,"reactions":"296","added":"2026-12-21","topic":"components"}
+    {"title":"BJT Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7539177616340299776/","cover":"BJT Sheet.jpg","impressions":40984,"engagement":967,"reactionCount":466,"comments":46,"reactions":"967","added":"2026-12-17","topic":"analog"},
+    {"title":"SMD Packages Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7540619593959170048/","cover":"SMD Sheet.jpg","impressions":12621,"engagement":296,"reactionCount":150,"comments":18,"reactions":"296","added":"2026-12-21","topic":"components"},
+    {"title":"EE Roles Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7541351918846103552/","cover":"EE Roles Sheet.jpg","impressions":22378,"engagement":606,"reactionCount":316,"comments":24,"reactions":"606","added":"2026-12-23","topic":"process"}
   ]
 }
