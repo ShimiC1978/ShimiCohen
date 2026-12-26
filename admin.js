@@ -7,11 +7,11 @@
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
   const KEY = 'hwl_admin_token';
   const LABELS = (typeof categoryLabels !== 'undefined') ? categoryLabels : {
-    books: 'Books', series20: '20 Series', onepagers: 'One-pagers', tutorials: 'Tutorials'
+    books: 'Books', series20: '20 Series', onepagers: 'One-pagers'
   };
   const TOPICS = (typeof topicLabels !== 'undefined') ? topicLabels : {
-    hardware: 'Hardware', analog: 'Analog', power: 'Power', interfaces: 'Interfaces', layout: 'Layout',
-    components: 'Components', firmware: 'Firmware', process: 'Process', workbench: 'Workbench'
+    hardware: 'Hardware', analog: 'Analog', parts: 'Parts', power: 'Power', digital: 'Digital',
+    pcb: 'PCB', firmware: 'Firmware', workflow: 'Workflow'
   };
   const TOPIC_KEYS = Object.keys(TOPICS).filter(k => k !== 'all');
   const CATS = Object.keys(LABELS).filter(k => k !== 'all');
