@@ -100,8 +100,7 @@ h1 {
 h1 span { color:var(--yellow); }
 h1 { position:relative; }
 h1 .hw, h1 .per { color:inherit; }
-.hop-dot, .hop-ring { position:absolute; left:0; top:0; width:.2em; height:.2em; border-radius:50%; opacity:0; pointer-events:none; }
-.hop-dot { background:currentColor; }
+.hop-ring { position:absolute; left:0; top:0; width:.2em; height:.2em; border-radius:50%; opacity:0; pointer-events:none; }
 .hop-ring { border:1.5px solid currentColor; box-sizing:border-box; }
 
 /* Section & Search */
@@ -303,7 +302,7 @@ footer { padding:24px 0 35px; color:var(--white-soft); font-size:.78rem; border-
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1 id="heroTitle"><span class="hw">Hardware Design</span><span class="per">.</span><br><span>Free Library.</span><i class="hop-dot" aria-hidden="true"></i><i class="hop-ring" aria-hidden="true"></i></h1>
+      <h1 id="heroTitle"><span class="hw">Hardware Design</span><span class="per" style="display:inline-block">.</span><br><span>Free Library.</span><i class="hop-ring" aria-hidden="true"></i></h1>
     </div>
   </section>
 
@@ -660,52 +659,55 @@ fetch("books.json", { cache: "no-cache" })
 })();
 </script>
 <script>
-/* Hero hop: the white period teleports above the H, drops, hops over every letter, lands back as the period, rests 5s. */
+/* Hero hop: the period itself teleports above the H, drops, hops over every letter and lands back in its own place, then rests 5s.
+   The real glyph is what moves, so start and finish are exactly the resting period. */
 (function(){
   const h1=document.getElementById('heroTitle'); if(!h1) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const hw=h1.querySelector('.hw'), per=h1.querySelector('.per'), dot=h1.querySelector('.hop-dot'), ring=h1.querySelector('.hop-ring');
+  const hw=h1.querySelector('.hw'), per=h1.querySelector('.per'), ring=h1.querySelector('.hop-ring');
   const cv=document.createElement('canvas').getContext('2d');
-  let tm=null;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
   function geo(){
-    const fs=parseFloat(getComputedStyle(h1).fontSize), R=fs*0.1;
+    const fs=parseFloat(getComputedStyle(h1).fontSize);
     cv.font=`700 ${fs}px "Space Grotesk"`;
     const desc=cv.measureText('H').fontBoundingBoxDescent||fs*0.22;
     const b=h1.getBoundingClientRect(), t=hw.firstChild, pts=[];
     const pr=document.createRange(); pr.selectNodeContents(per); const p=pr.getBoundingClientRect();
-    const baseY=p.bottom-b.top-desc;
+    const baseY=p.bottom-b.top-desc, R=fs*0.07;
     for(let i=0;i<t.length;i++){ const ch=t.data[i]; if(ch===' ') continue;
       const r=document.createRange(); r.setStart(t,i); r.setEnd(t,i+1); const q=r.getBoundingClientRect();
       const y=baseY-cv.measureText(ch).actualBoundingBoxAscent-R-fs*0.02, l=q.left-b.left, w=q.width;
       if(i===0){ pts.push({x:l+w*0.2,y}); pts.push({x:l+w*0.8,y}); }
       else pts.push({x:l+w*(ch==='d'?0.8:0.5),y}); }
-    return {fs,R,pts,end:{x:p.left-b.left+p.width*0.42,y:baseY-R}};
+    const home={x:p.left-b.left+p.width*0.36, y:baseY-R};
+    per.style.transformOrigin=`${(home.x-(p.left-b.left)).toFixed(1)}px ${(home.y-(p.top-b.top)).toFixed(1)}px`;
+    return {fs,R,pts,home};
   }
-  function clear(){ dot.getAnimations().forEach(a=>a.cancel()); ring.getAnimations().forEach(a=>a.cancel()); dot.style.opacity=0; ring.style.opacity=0; per.style.color=''; }
-  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  function clear(){ per.getAnimations().forEach(a=>a.cancel()); ring.getAnimations().forEach(a=>a.cancel()); ring.style.opacity=0; }
   async function cycle(){
-    const g=geo(), R=g.R, fs=g.fs, U=fs/50;
-    const pos=(p,s='')=>`translate(${p.x-R}px,${p.y-R}px)${s}`;
-    const a=g.end, h=g.pts[0], top={x:h.x,y:h.y-fs*0.25};
-    dot.style.opacity=1; per.style.color='transparent';
-    ring.animate([{transform:pos(a,' scale(0.6)'),opacity:0.9},{transform:pos(a,' scale(3.2)'),opacity:0}],{duration:520,easing:'ease-out',delay:180});
-    await dot.animate([{transform:pos(a),opacity:1},{transform:pos(a,' scale(0.75,1.3)'),offset:0.3},{transform:pos(a,` translateY(${-8*U}px) scale(0.22,3.2)`),offset:0.65},{transform:pos(a,` translateY(${-14*U}px) scale(0.05,4)`),opacity:1,offset:0.9},{transform:pos(a,` translateY(${-16*U}px) scale(0,4)`),opacity:0}],{duration:420,easing:'ease-in',fill:'forwards'}).finished;
+    const g=geo(), fs=g.fs, U=fs/50, a=g.home, h=g.pts[0], top={x:h.x,y:h.y-fs*0.25};
+    const pos=(q,s='')=>`translate(${(q.x-a.x).toFixed(2)}px,${(q.y-a.y).toFixed(2)}px)${s}`;
+    ring.style.width=ring.style.height=(g.R*2)+'px';
+    const rpos=(q,s)=>`translate(${q.x-g.R}px,${q.y-g.R}px)${s}`;
+    ring.animate([{transform:rpos(a,' scale(0.6)'),opacity:0.9},{transform:rpos(a,' scale(3.2)'),opacity:0}],{duration:520,easing:'ease-out',delay:180});
+    await per.animate([{transform:pos(a),opacity:1},{transform:pos(a,' scale(0.75,1.3)'),offset:0.3},{transform:pos(a,` translateY(${-8*U}px) scale(0.22,3.2)`),offset:0.65},{transform:pos(a,` translateY(${-14*U}px) scale(0.05,4)`),opacity:1,offset:0.9},{transform:pos(a,` translateY(${-16*U}px) scale(0,4)`),opacity:0}],{duration:420,easing:'ease-in',fill:'forwards'}).finished;
     await wait(160);
-    ring.animate([{transform:pos(top,' scale(3)'),opacity:0},{transform:pos(top,' scale(0.6)'),opacity:0.9,offset:0.85},{transform:pos(top,' scale(0.4)'),opacity:0}],{duration:420,easing:'ease-in'});
-    await dot.animate([{transform:pos(top,` translateY(${-2*U}px) scale(0,1.8)`),opacity:0},{transform:pos(top,` translateY(${-2*U}px) scale(0,1.8)`),opacity:0,offset:0.5},{transform:pos(top,` translateY(${-1*U}px) scale(0.15,1.6)`),opacity:1,offset:0.7},{transform:pos(top,' scale(1.15,0.9)'),opacity:1,offset:0.88},{transform:pos(top),opacity:1}],{duration:520,easing:'ease-out',fill:'forwards'}).finished;
+    ring.animate([{transform:rpos(top,' scale(3)'),opacity:0},{transform:rpos(top,' scale(0.6)'),opacity:0.9,offset:0.85},{transform:rpos(top,' scale(0.4)'),opacity:0}],{duration:420,easing:'ease-in'});
+    await per.animate([{transform:pos(top,` translateY(${-2*U}px) scale(0,1.8)`),opacity:0},{transform:pos(top,` translateY(${-2*U}px) scale(0,1.8)`),opacity:0,offset:0.5},{transform:pos(top,` translateY(${-1*U}px) scale(0.15,1.6)`),opacity:1,offset:0.7},{transform:pos(top,' scale(1.15,0.9)'),opacity:1,offset:0.88},{transform:pos(top),opacity:1}],{duration:520,easing:'ease-out',fill:'forwards'}).finished;
     await wait(140);
-    await dot.animate([{transform:pos(top),opacity:1},{transform:pos({x:h.x,y:(top.y+h.y)/2},' scale(0.9,1.15)'),opacity:1,offset:0.55},{transform:pos(h,` translateY(${2*U}px) scale(1.5,0.55)`),opacity:1,offset:0.85},{transform:pos(h,' scale(0.92,1.08)'),opacity:1,offset:0.93},{transform:pos(h),opacity:1}],{duration:420,easing:'ease-in',fill:'forwards'}).finished;
+    await per.animate([{transform:pos(top),opacity:1},{transform:pos({x:h.x,y:(top.y+h.y)/2},' scale(0.9,1.15)'),opacity:1,offset:0.55},{transform:pos(h,` translateY(${2*U}px) scale(1.5,0.55)`),opacity:1,offset:0.85},{transform:pos(h,' scale(0.92,1.08)'),opacity:1,offset:0.93},{transform:pos(h),opacity:1}],{duration:420,easing:'ease-in',fill:'forwards'}).finished;
     const seq=[...g.pts,a], kf=[{transform:pos(seq[0]),opacity:1,offset:0}], n=seq.length-1, L=fs*0.26;
     for(let i=1;i<=n;i++){
       const p0=seq[i-1], p1=seq[i], o0=(i-1)/n, o1=i/n, mx=(p0.x+p1.x)/2, my=Math.min(p0.y,p1.y)-L;
-      kf.push({transform:`translate(${(p0.x+mx)/2-R}px,${(p0.y+my)/2-R-3*U}px) scale(1.04,0.96)`,offset:o0+(o1-o0)*0.25});
-      kf.push({transform:`translate(${mx-R}px,${my-R}px) scale(1.15)`,offset:o0+(o1-o0)*0.5});
-      kf.push({transform:`translate(${(p1.x+mx)/2-R}px,${(p1.y+my)/2-R-3*U}px) scale(0.96,1.06)`,offset:o0+(o1-o0)*0.75});
+      kf.push({transform:pos({x:(p0.x+mx)/2,y:(p0.y+my)/2-3*U},' scale(1.04,0.96)'),offset:o0+(o1-o0)*0.25});
+      kf.push({transform:pos({x:mx,y:my},' scale(1.15)'),offset:o0+(o1-o0)*0.5});
+      kf.push({transform:pos({x:(p1.x+mx)/2,y:(p1.y+my)/2-3*U},' scale(0.96,1.06)'),offset:o0+(o1-o0)*0.75});
       kf.push({transform:pos(p1,` translateY(${2*U}px) scale(1.4,0.62)`),offset:o0+(o1-o0)*0.92});
       kf.push({transform:pos(p1),opacity:1,offset:o1}); }
-    await dot.animate(kf,{duration:n*420,fill:'forwards'}).finished;
+    kf[kf.length-1].transform='translate(0px,0px)';
+    await per.animate(kf,{duration:n*420,fill:'forwards'}).finished;
     clear();
-    tm=setTimeout(()=>cycle().catch(clear),5000);
+    setTimeout(()=>cycle().catch(clear),5000);
   }
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>cycle().catch(clear));
 })();
