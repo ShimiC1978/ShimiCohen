@@ -673,19 +673,23 @@ fetch("books.json", { cache: "no-cache" })
     const desc=cv.measureText('H').fontBoundingBoxDescent||fs*0.22;
     const b=h1.getBoundingClientRect(), t=hw.firstChild, pts=[];
     const pr=document.createRange(); pr.selectNodeContents(per); const p=pr.getBoundingClientRect();
-    const baseY=p.bottom-b.top-desc, R=fs*0.07;
+    const baseY=p.bottom-b.top-desc, R=fs*0.074, st=fs*0.065;
     for(let i=0;i<t.length;i++){ const ch=t.data[i]; if(ch===' ') continue;
       const r=document.createRange(); r.setStart(t,i); r.setEnd(t,i+1); const q=r.getBoundingClientRect();
-      const y=baseY-cv.measureText(ch).actualBoundingBoxAscent-R-fs*0.02, l=q.left-b.left, w=q.width;
-      if(i===0){ pts.push({x:l+w*0.2,y}); pts.push({x:l+w*0.8,y}); }
-      else pts.push({x:l+w*(ch==='d'?0.8:0.5),y}); }
-    const home={x:p.left-b.left+p.width*0.36, y:baseY-R};
+      const m=cv.measureText(ch), l=q.left-b.left, il=l-m.actualBoundingBoxLeft, ir=l+m.actualBoundingBoxRight;
+      const y=baseY-m.actualBoundingBoxAscent-R-fs*0.02;
+      if(i===0){ pts.push({x:il+st,y}); pts.push({x:ir-st,y}); }
+      else if(ch==='d') pts.push({x:ir-st,y});
+      else pts.push({x:(il+ir)/2,y}); }
+    /* measured: Space Grotesk 700 period ink center sits 0.139em right of its origin and 0.075em above baseline */
+    const home={x:p.left-b.left+fs*0.139, y:baseY-fs*0.075};
     per.style.transformOrigin=`${(home.x-(p.left-b.left)).toFixed(1)}px ${(home.y-(p.top-b.top)).toFixed(1)}px`;
     return {fs,R,pts,home};
   }
   function clear(){ per.getAnimations().forEach(a=>a.cancel()); ring.getAnimations().forEach(a=>a.cancel()); ring.style.opacity=0; }
   async function cycle(){
     const g=geo(), fs=g.fs, U=fs/50, a=g.home, h=g.pts[0], top={x:h.x,y:h.y-fs*0.25};
+    const W=getComputedStyle(h1).color, Y=getComputedStyle(document.documentElement).getPropertyValue('--yellow').trim()||'#ffb52e';
     const pos=(q,s='')=>`translate(${(q.x-a.x).toFixed(2)}px,${(q.y-a.y).toFixed(2)}px)${s}`;
     ring.style.width=ring.style.height=(g.R*2)+'px';
     const rpos=(q,s)=>`translate(${q.x-g.R}px,${q.y-g.R}px)${s}`;
@@ -695,17 +699,18 @@ fetch("books.json", { cache: "no-cache" })
     ring.animate([{transform:rpos(top,' scale(3)'),opacity:0},{transform:rpos(top,' scale(0.6)'),opacity:0.9,offset:0.85},{transform:rpos(top,' scale(0.4)'),opacity:0}],{duration:420,easing:'ease-in'});
     await per.animate([{transform:pos(top,` translateY(${-2*U}px) scale(0,1.8)`),opacity:0},{transform:pos(top,` translateY(${-2*U}px) scale(0,1.8)`),opacity:0,offset:0.5},{transform:pos(top,` translateY(${-1*U}px) scale(0.15,1.6)`),opacity:1,offset:0.7},{transform:pos(top,' scale(1.15,0.9)'),opacity:1,offset:0.88},{transform:pos(top),opacity:1}],{duration:520,easing:'ease-out',fill:'forwards'}).finished;
     await wait(140);
-    await per.animate([{transform:pos(top),opacity:1},{transform:pos({x:h.x,y:(top.y+h.y)/2},' scale(0.9,1.15)'),opacity:1,offset:0.55},{transform:pos(h,` translateY(${2*U}px) scale(1.5,0.55)`),opacity:1,offset:0.85},{transform:pos(h,' scale(0.92,1.08)'),opacity:1,offset:0.93},{transform:pos(h),opacity:1}],{duration:420,easing:'ease-in',fill:'forwards'}).finished;
-    const seq=[...g.pts,a], kf=[{transform:pos(seq[0]),opacity:1,offset:0}], n=seq.length-1, L=fs*0.26;
+    await per.animate([{transform:pos(top),opacity:1,color:W},{transform:pos({x:h.x,y:(top.y+h.y)/2},' scale(0.9,1.15)'),opacity:1,color:W,offset:0.55},{transform:pos(h,` translateY(${2*U}px) scale(1.5,0.55)`),opacity:1,color:Y,offset:0.85},{transform:pos(h,' scale(0.92,1.08)'),opacity:1,color:W,offset:0.93},{transform:pos(h),opacity:1,color:W}],{duration:420,easing:'ease-in',fill:'forwards'}).finished;
+    const seq=[...g.pts,a], kf=[{transform:pos(seq[0]),opacity:1,color:W,offset:0}], n=seq.length-1, L=fs*0.26;
     for(let i=1;i<=n;i++){
       const p0=seq[i-1], p1=seq[i], o0=(i-1)/n, o1=i/n, mx=(p0.x+p1.x)/2, my=Math.min(p0.y,p1.y)-L;
-      kf.push({transform:pos({x:(p0.x+mx)/2,y:(p0.y+my)/2-3*U},' scale(1.04,0.96)'),offset:o0+(o1-o0)*0.25});
+      kf.push({transform:pos({x:(p0.x+mx)/2,y:(p0.y+my)/2-3*U},' scale(1.04,0.96)'),color:W,offset:o0+(o1-o0)*0.25});
       kf.push({transform:pos({x:mx,y:my},' scale(1.15)'),offset:o0+(o1-o0)*0.5});
-      kf.push({transform:pos({x:(p1.x+mx)/2,y:(p1.y+my)/2-3*U},' scale(0.96,1.06)'),offset:o0+(o1-o0)*0.75});
-      kf.push({transform:pos(p1,` translateY(${2*U}px) scale(1.4,0.62)`),offset:o0+(o1-o0)*0.92});
-      kf.push({transform:pos(p1),opacity:1,offset:o1}); }
+      kf.push({transform:pos({x:(p1.x+mx)/2,y:(p1.y+my)/2-3*U},' scale(0.96,1.06)'),color:W,offset:o0+(o1-o0)*0.75});
+      kf.push({transform:pos(p1,` translateY(${2*U}px) scale(1.4,0.62)`),color:Y,offset:o0+(o1-o0)*0.92});
+      kf.push({transform:pos(p1),opacity:1,color:Y,offset:o1}); }
     kf[kf.length-1].transform='translate(0px,0px)';
     await per.animate(kf,{duration:n*420,fill:'forwards'}).finished;
+    await per.animate([{color:Y},{color:W}],{duration:260,easing:'ease-out',fill:'forwards'}).finished;
     clear();
     setTimeout(()=>cycle().catch(clear),5000);
   }
