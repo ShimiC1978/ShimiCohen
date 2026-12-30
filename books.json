@@ -87,6 +87,9 @@
     {"title":"BJT Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7539177616340299776/","cover":"BJT Sheet.jpg","impressions":42331,"engagement":1046,"reactionCount":486,"comments":47,"reactions":"1046","added":"2026-12-17","topic":"analog"},
     {"title":"EE Roles Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7541351918846103552/","cover":"EE Roles Sheet.jpg","impressions":34775,"engagement":896,"reactionCount":452,"comments":43,"reactions":"896","added":"2026-12-23","topic":"workflow"},
     {"title":"SMD Packages Sheet","link":"https://www.linkedin.com/feed/update/urn:li:activity:7540619593959170048/","cover":"SMD Sheet.jpg","impressions":14872,"engagement":353,"reactionCount":168,"comments":23,"reactions":"353","added":"2026-12-21","topic":"parts"},
-    {"title":"LED Drivers Sheet","link":"https://www.linkedin.com/feed/update/urn:li:share:7543181213834829824/","cover":"LED Sheet.jpg","impressions":43373,"engagement":703,"reactionCount":356,"comments":22,"reactions":"703","added":"2026-12-28","topic":"hardware"}
+    {"title":"LED Drivers Sheet","link":"https://www.linkedin.com/feed/update/urn:li:share:7543181213834829824/","cover":"LED Sheet.jpg","impressions":46168,"engagement":762,"reactionCount":387,"comments":22,"reactions":"762","added":"2026-12-28","topic":"hardware"}
+  ],
+  "videos": [
+    {"title":"PCB Via Uses","link":"https://www.linkedin.com/feed/update/urn:li:activity:7543903790329044992/","cover":"Via Uses Video.jpg","video":"Via Uses Video.mp4","impressions":3966,"engagement":134,"reactionCount":79,"comments":10,"reactions":"134","added":"2026-12-30","topic":"pcb","tags":["video","vias","pcb layout"]}
   ]
 }

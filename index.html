@@ -182,6 +182,14 @@ a.stat:hover { transform:translateY(-2px); }
   z-index: 10;
 }
 
+.play-badge { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) translateZ(40px); width:64px; height:64px; border-radius:50%; background:rgba(0,0,0,.62); border:2px solid #fff; display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px; padding-left:5px; pointer-events:none; transition:transform .2s; }
+.book-card:hover .play-badge { transform:translate(-50%,-50%) translateZ(40px) scale(1.12); }
+#videoModal { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:9999; padding:16px; }
+#videoModal.open { display:flex; }
+#videoModal .vm-box { position:relative; max-width:min(92vw,520px); width:100%; text-align:center; }
+#videoModal video { width:100%; max-height:80vh; border-radius:10px; background:#000; display:block; }
+#videoModal .vm-close { position:absolute; top:-40px; right:0; background:none; border:none; color:#fff; font-size:30px; cursor:pointer; }
+#videoModal .vm-li { display:inline-block; margin-top:12px; color:#fff; font-weight:700; text-decoration:none; background:#0a66c2; padding:8px 16px; border-radius:20px; }
 .cover-box {
   aspect-ratio: 1 / 1.25; display: flex; align-items: center; justify-content: center;
   padding: 10px; background: #000; overflow: hidden; position: relative;
@@ -380,7 +388,8 @@ const categoryLabels = {
   all: "All",
   books: "Books",
   series20: "20 Series",
-  onepagers: "One-pagers"
+  onepagers: "One-pagers",
+  videos: "Videos"
 };
 const topicLabels = {
   all: "All topics",
@@ -525,6 +534,7 @@ function renderBooks() {
     card.rel = "noopener noreferrer";
     card.setAttribute("aria-label", `Open ${book.title} on LinkedIn`);
     card.style.animation = `fadeSlideIn 0.4s ease ${index * 0.03}s backwards`;
+    if (book.video) card.addEventListener("click", e => { e.preventDefault(); openVideo(book); });
     card.addEventListener("click", () => { if (window.gtag) logSearch(); gtag("event", "select_content", { content_type: "book", item_id: book.title, book_title: book.title }); });
 
     const coverBox = document.createElement("div");
@@ -543,6 +553,7 @@ function renderBooks() {
       coverBox.appendChild(fallback);
     };
     coverBox.appendChild(img);
+    if (book.video) { const pb = document.createElement("div"); pb.className = "play-badge"; pb.innerHTML = '<i class="fas fa-play"></i>'; coverBox.appendChild(pb); card.setAttribute("aria-label", `Play ${book.title} video`); }
     
     const reactionCount = parseReactions(book.reactions);
 
@@ -717,6 +728,18 @@ fetch("books.json", { cache: "no-cache" })
   }
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>cycle().catch(clear));
 })();
+</script>
+<div id="videoModal" role="dialog" aria-modal="true" aria-label="Video player"><div class="vm-box"><button class="vm-close" aria-label="Close">&times;</button><video controls playsinline preload="none"></video><a class="vm-li" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> Watch &amp; comment on LinkedIn</a></div></div>
+<script>
+function openVideo(book) {
+  const m = document.getElementById("videoModal"), v = m.querySelector("video");
+  v.src = book.video; v.poster = book.cover; m.querySelector(".vm-li").href = book.link;
+  m.classList.add("open"); v.play().catch(() => {});
+  if (window.gtag) gtag("event", "video_play", { video_title: book.title });
+}
+function closeVideo() { const m = document.getElementById("videoModal"), v = m.querySelector("video"); v.pause(); v.removeAttribute("src"); v.load(); m.classList.remove("open"); }
+document.getElementById("videoModal").addEventListener("click", e => { if (e.target.id === "videoModal" || e.target.classList.contains("vm-close")) closeVideo(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
 </script>
 </body>
 </html>
